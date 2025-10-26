@@ -3,6 +3,8 @@ package co.edu.udem.ejemplodockercompose.controller;
 import co.edu.udem.ejemplodockercompose.model.Estudiante;
 import co.edu.udem.ejemplodockercompose.service.EstudianteService;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
 
@@ -29,5 +31,14 @@ public class EstudianteController {
     @PostMapping("/estudiantes")
     public Estudiante createEstudiante(@RequestBody Estudiante estudiante) {
         return estudianteService.create(estudiante);
+    }
+
+    @PutMapping("/estudiantes/{id}")
+    public Estudiante updateEstudiante(@PathVariable Long id, @RequestBody Estudiante estudiante) {
+        try {
+            return estudianteService.update(id, estudiante);
+        } catch (RuntimeException ex) {
+            throw new ResponseStatusException(HttpStatus.NOT_FOUND, ex.getMessage());
+        }
     }
 }
